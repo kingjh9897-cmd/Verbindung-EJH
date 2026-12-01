@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EJH Signer</title><style>
 :root{color-scheme:dark}body{background:#091121;color:#f1f5ff;font:17px -apple-system,BlinkMacSystemFont,sans-serif;max-width:480px;margin:12vh auto;padding:24px}main{background:#15243b;border-radius:24px;padding:24px}a{display:block;color:white;text-decoration:none;background:#2563eb;border-radius:14px;padding:16px;text-align:center;margin:20px 0}a[aria-disabled=true]{opacity:.5;pointer-events:none}small{color:#b4c5df}
-</style></head><body><main><h1>EJH Signer</h1><p>Persönliche iOS-Signierungs-App · Version 0.1.0</p>
-<a id="install" aria-disabled="true">App installieren</a><p id="status" role="status">Die persönliche IPA ist noch nicht verfügbar.</p><small>Installation nur mit einem passenden Zertifikat und registrierten Gerät.</small></main>
-<script>fetch('EJH.ipa',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){let a=document.getElementById('install');a.href='itms-services://?action=download-manifest&url='+encodeURIComponent(new URL('manifest.plist',location.href).href);a.removeAttribute('aria-disabled');document.getElementById('status').textContent='IPA verfügbar. In Safari auf dem registrierten iPhone installieren.'}}).catch(()=>{});</script></body></html>
+</style></head><body><main><h1>EJH Signer</h1><p>Persönliche iOS-Signierungs-App · Version <span id="version">–</span></p>
+<a id="install" aria-disabled="true">App installieren</a><p id="status" role="status">Verfügbarkeit wird geprüft …</p><small>Installation nur mit einem passenden Zertifikat und registrierten Gerät. Vor einem Update die bestehende App nicht löschen.</small></main>
+<script>
+(async()=>{
+ const options=[{version:'0.1.1',ipa:'EJH-0.1.1.ipa',manifest:'manifest-0.1.1.plist',label:'Update installieren',sha256:'78ef83ebc44abd7d29309454d8bc32a2c5831405cc34298a367fb370f47ab71b'},{version:'0.1.0',ipa:'EJH.ipa',manifest:'manifest.plist',label:'App installieren'}];
+ for(const item of options){
+  try{
+   const r=await fetch(item.ipa,{method:'HEAD',cache:'no-store'});
+   if(!r.ok)continue;
+   if(item.sha256){
+    const res=await fetch(item.ipa,{cache:'no-store'});
+    if(!res.ok)continue;
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await res.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash!==item.sha256)continue;
+   }
+   const a=document.getElementById('install');a.href='itms-services://?action=download-manifest&url='+encodeURIComponent(new URL(item.manifest,location.href).href);a.textContent=item.label;a.removeAttribute('aria-disabled');document.getElementById('version').textContent=item.version;
+   document.getElementById('status').textContent=item.version==='0.1.1'?'Neue Version verfügbar. In Safari auf dem registrierten iPhone installieren.':'Bisherige Version verfügbar. Update 0.1.1 ist noch nicht veröffentlicht.';return;
+  }catch(e){}
+ }
+ document.getElementById('status').textContent='Noch keine IPA verfügbar.';
+})();
+</script></body></html>
