@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EJH Signer</title><style>
+:root{color-scheme:dark}body{background:#091121;color:#f1f5ff;font:17px -apple-system,BlinkMacSystemFont,sans-serif;max-width:480px;margin:12vh auto;padding:24px}main{background:#15243b;border-radius:24px;padding:24px}a{display:block;color:white;text-decoration:none;background:#2563eb;border-radius:14px;padding:16px;text-align:center;margin:20px 0}a[aria-disabled=true]{opacity:.5;pointer-events:none}small{color:#b4c5df}
+</style></head><body><main><h1>EJH Signer</h1><p>Persönliche iOS-Signierungs-App · Version 0.1.0</p>
+<a id="install" aria-disabled="true">App installieren</a><p id="status" role="status">Die persönliche IPA ist noch nicht verfügbar.</p><small>Installation nur mit einem passenden Zertifikat und registrierten Gerät.</small></main>
+<script>fetch('EJH.ipa',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){let a=document.getElementById('install');a.href='itms-services://?action=download-manifest&url='+encodeURIComponent(new URL('manifest.plist',location.href).href);a.removeAttribute('aria-disabled');document.getElementById('status').textContent='IPA verfügbar. In Safari auf dem registrierten iPhone installieren.'}}).catch(()=>{});</script></body></html>
