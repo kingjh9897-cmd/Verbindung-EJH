@@ -53,3 +53,9 @@ for name in ("index.html", meta["installPage"]):
     assert query["url"] == [base + meta["manifest"]], name
     assert f"Version {version}" in html, name
 print(f"Verified EJH {version}, build {meta['build']}: IPA, manifests and installation pages agree.")
+
+# Detect uploaded, staged releases which were never promoted to latest.json.
+for staged in root.glob("staged-*.json"):
+    candidate = json.loads(staged.read_text())
+    if int(candidate["build"]) > int(meta["build"]) and (root / candidate["ipa"]).is_file():
+        raise SystemExit(f"Uploaded release {candidate['version']} has not been promoted to latest.json; update index and manifest together.")

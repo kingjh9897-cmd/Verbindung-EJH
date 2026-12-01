@@ -1,10 +1,10 @@
 {
-  "version": "0.1.1",
-  "build": 2,
+  "version": "0.1.6",
+  "build": 7,
   "bundleIdentifier": "app.pyrite1840.clementine7318",
-  "ipa": "EJH-0.1.1.ipa",
-  "manifest": "manifest-0.1.1.plist",
-  "installPage": "update-0.1.1.html",
-  "sha256": "78ef83ebc44abd7d29309454d8bc32a2c5831405cc34298a367fb370f47ab71b",
-  "size": 1261226
+  "ipa": "EJH-0.1.6.ipa",
+  "manifest": "manifest-0.1.6.plist",
+  "installPage": "update-0.1.6.html",
+  "sha256": "d5480f46f0c7780785c75cd52a5ab723cdaaf8e733748cb5a7b53474ae0d97c1",
+  "size": 1805146
 }
