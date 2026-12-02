@@ -1,6 +1,6 @@
 # EJH Installationsseite
 
-Die aktuelle signierte Version ist 0.1.6 (Build 7).
+Die aktuelle signierte Version ist 0.2.2 (Build 13).
 
 - `index.html`: Hauptseite mit direktem OTA-Link, ohne JavaScript oder stillen Rückfall auf alte Versionen.
 - `manifest.plist`: Alias zur aktuellen IPA, auch für alte gecachte HTML-Seiten.
